@@ -1,0 +1,29 @@
+version: "3"
+
+vars:
+  APPLETS: "{{.HOME}}/.local/share/cinnamon/applets"
+  UUID: cc-applet@willpinha
+
+tasks:
+  install:
+    desc: Link the applet to the Cinnamon applets folder
+    cmds:
+      - mkdir -p "{{.APPLETS}}"
+      - ln -sfn "{{.ROOT_DIR}}/applet" "{{.APPLETS}}/{{.UUID}}"
+
+  uninstall:
+    desc: Remove the link to the applet
+    cmds:
+      - rm -f "{{.APPLETS}}/{{.UUID}}"
+
+  test:
+    desc: Run every test
+    deps: [test-hook, test-applet]
+
+  test-hook:
+    cmds:
+      - python3 -m unittest discover -s tests
+
+  test-applet:
+    cmds:
+      - cjs tests/sessions.test.js

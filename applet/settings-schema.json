@@ -1,0 +1,55 @@
+{
+    "sounds": {
+        "type": "header",
+        "description": "Sounds"
+    },
+    "sound-attention": {
+        "type": "switch",
+        "default": true,
+        "description": "When Claude needs your attention"
+    },
+    "attention-delay": {
+        "type": "spinbutton",
+        "default": 10,
+        "min": 0,
+        "max": 300,
+        "step": 5,
+        "units": "seconds",
+        "description": "Wait before playing it",
+        "tooltip": "There is no sound if you answer before this time",
+        "dependency": "sound-attention"
+    },
+    "sound-error": {
+        "type": "switch",
+        "default": true,
+        "description": "When a turn stops because of an error"
+    },
+    "sound-done": {
+        "type": "switch",
+        "default": true,
+        "description": "When a long turn ends"
+    },
+    "turns": {
+        "type": "header",
+        "description": "Finished turns"
+    },
+    "long-turn": {
+        "type": "spinbutton",
+        "default": 60,
+        "min": 0,
+        "max": 3600,
+        "step": 10,
+        "units": "seconds",
+        "description": "A turn is long after",
+        "tooltip": "Only counts the time Claude spent working, not waiting for you"
+    },
+    "done-expiry": {
+        "type": "spinbutton",
+        "default": 10,
+        "min": 1,
+        "max": 720,
+        "step": 1,
+        "units": "minutes",
+        "description": "A finished session becomes idle after"
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "uuid": "cc-applet@willpinha",
+    "name": "Claude Code sessions",
+    "description": "Shows your active Claude Code sessions, with an animated Clawd for each state",
+    "version": "1.0.0",
+    "max-instances": 1
+}

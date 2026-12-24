@@ -1,0 +1,14 @@
+{
+  "name": "cc-applet",
+  "description": "Claude Code applet for Cinnamon",
+  "owner": {
+    "name": "Willian Pinheiro"
+  },
+  "plugins": [
+    {
+      "name": "cc-applet",
+      "source": "./plugin",
+      "description": "Reports the state of each session to the Cinnamon applet"
+    }
+  ]
+}

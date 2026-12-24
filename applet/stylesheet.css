@@ -1,0 +1,17 @@
+.cc-applet-cell {
+    spacing: 5px;
+}
+
+.cc-applet-tooltip {
+    padding: 10px 14px;
+    border-radius: 6px;
+    spacing: 6px;
+}
+
+.cc-applet-row {
+    spacing: 12px;
+}
+
+.cc-applet-time {
+    font-weight: bold;
+}

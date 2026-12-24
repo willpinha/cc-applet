@@ -1,0 +1,10 @@
+{
+  "name": "cc-applet",
+  "version": "1.0.0",
+  "description": "Reports the state of each session to the Cinnamon applet",
+  "author": {
+    "name": "Willian Pinheiro"
+  },
+  "repository": "https://github.com/willpinha/cc-applet",
+  "license": "MIT"
+}
