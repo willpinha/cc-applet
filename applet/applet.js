@@ -130,11 +130,12 @@ class SessionsTooltip extends Tooltips.TooltipBase {
 
     _place() {
         const monitor = Main.layoutManager.findMonitorForActor(this._applet.actor);
-        const panel = this._applet.panel.actor;
-        const [, panelTop] = panel.get_transformed_position();
+        const panelHeight = this._applet.panel.actor.height;
         const [, , width, height] = this._box.get_preferred_size();
         const left = Math.min(this.mousePosition[0] - Math.round(width / 2), monitor.x + monitor.width - width);
-        const top = panelTop > monitor.y ? panelTop - height : panelTop + panel.height;
+        const top = this._applet.isOnTopPanel()
+            ? monitor.y + panelHeight
+            : monitor.y + monitor.height - panelHeight - height;
         this._box.set_position(Math.max(left, monitor.x), top);
     }
 
@@ -168,7 +169,6 @@ class ClaudeCodeApplet extends Applet.Applet {
         for (const key of ["long-turn", "done-expiry", "attention-delay", "sound-attention", "sound-error", "sound-done"])
             this._settings.bind(key, key);
 
-        this._menuManager = new PopupMenu.PopupMenuManager(this);
         this._menu = new Applet.AppletPopupMenu(this, orientation);
         this._menuManager.addMenu(this._menu);
         this._menuRows = new SessionRows(row => this._createMenuItem(row), () => this._menu.removeAll());
@@ -181,6 +181,10 @@ class ClaudeCodeApplet extends Applet.Applet {
             this._update();
             return GLib.SOURCE_CONTINUE;
         });
+    }
+
+    isOnTopPanel() {
+        return this._orientation === St.Side.TOP;
     }
 
     _limits() {
@@ -304,6 +308,10 @@ class ClaudeCodeApplet extends Applet.Applet {
     on_applet_removed_from_panel() {
         Mainloop.source_remove(this._ticker);
         this._store.destroy();
+        this._tooltip.destroy();
+        this._menu.destroy();
+        // Stops the animations
+        this.actor.destroy_all_children();
         this._settings.finalize();
     }
 }
